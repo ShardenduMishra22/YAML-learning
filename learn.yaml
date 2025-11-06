@@ -1,0 +1,643 @@
+# ========================================
+# YAML Interactive Learning File
+# ========================================
+# Follow along with this file to learn YAML step by step
+# Try modifying values and see what happens!
+
+---
+# ===================
+# LESSON 1: BASICS
+# ===================
+
+# Comments start with #
+# Comments can be anywhere on a line
+
+# Key-Value Pairs - The foundation of YAML
+name: John Doe
+age: 30
+city: New York
+
+# Strings don't need quotes for simple values
+simple_string: Hello World
+
+# Use double quotes for strings with special characters
+message: "Hello: World"
+path: "C:\\Users\\Documents"
+
+# Use single quotes for literal strings
+quote: 'He said: "Hello!"'
+
+# Practice: Add your own key-value pairs below
+# your_name: 
+# your_age: 
+# your_city: 
+
+---
+# ==========================
+# LESSON 2: MULTI-LINE STRINGS
+# ==========================
+
+# Literal Block Scalar (|) - Preserves ALL line breaks
+# Use this for: code snippets, formatted text, addresses
+address: |
+  John Doe
+  123 Main Street
+  Apartment 4B
+  New York, NY 10001
+  USA
+
+instructions: |
+  Step 1: Open the file
+  Step 2: Read carefully
+  Step 3: Practice writing YAML
+
+# Folded Block Scalar (>) - Converts line breaks to spaces
+# Use this for: long paragraphs, descriptions
+description: >
+  This is a very long description that
+  will be folded into a single line.
+  All these line breaks will become spaces,
+  making it easier to read in the source file.
+
+bio: >
+  Software developer with 5 years of experience
+  in building web applications. Passionate about
+  clean code and open source contributions.
+
+# Practice: Write a multi-line address and description
+
+---
+# ===================
+# LESSON 3: NUMBERS
+# ===================
+
+# Integers
+count: 42
+negative: -17
+zero: 0
+
+# Floats
+price: 99.99
+temperature: -3.5
+
+# Scientific notation
+large_number: 1.5e+10
+small_number: 3.4e-5
+
+# Hexadecimal (base 16)
+hex_color: 0xFF5733
+
+# Octal (base 8)
+file_permissions: 0o755
+
+# Practice: Try different number formats
+# my_integer: 
+# my_float: 
+# my_scientific: 
+
+---
+# ====================
+# LESSON 4: BOOLEANS
+# ====================
+
+# Standard true/false
+is_active: true
+is_deleted: false
+
+# Alternative: yes/no
+has_permission: yes
+is_banned: no
+
+# Alternative: on/off
+debug_mode: on
+maintenance_mode: off
+
+# All of these are boolean values!
+# true, True, TRUE, yes, Yes, YES, on, On, ON = true
+# false, False, FALSE, no, No, NO, off, Off, OFF = false
+
+# Practice: Set some boolean values
+# is_student: 
+# has_license: 
+# is_verified: 
+
+---
+# ==================
+# LESSON 5: NULL VALUES
+# ==================
+
+# Different ways to represent null/empty/nothing
+middle_name: null
+nickname: ~
+suffix:        # Empty value is also null
+prefix: 
+
+# When a value doesn't exist or is unknown, use null
+optional_field: null
+
+# Practice: Create fields with null values
+
+---
+# ==========================
+# LESSON 6: DATES AND TIMES
+# ==========================
+
+# Date (YYYY-MM-DD format)
+birth_date: 2025-01-12
+registration_date: 1995-07-15
+
+# Time (HH:MM:SS format)
+start_time: 09:01:02
+lunch_time: 14:30:00
+end_time: 18:00:00
+
+# Timestamp (ISO 8601 format)
+created_at: 2025-01-12T14:30:00Z           # UTC time (Z = Zulu time)
+updated_at: 2025-11-07T09:15:00+05:30      # With timezone offset
+
+# Practice: Add your birth date and current time
+# my_birthdate: 
+# current_time: 
+
+---
+# ==========================
+# LESSON 7: LISTS/ARRAYS
+# ==========================
+
+# Block style (recommended for readability)
+fruits:
+  - apple
+  - banana
+  - orange
+  - mango
+  - grape
+
+# Each item starts with a dash (-)
+programming_languages:
+  - Python
+  - JavaScript
+  - Java
+  - Go
+  - Rust
+
+# Inline/Flow style (compact)
+colors: [red, green, blue, yellow, purple]
+numbers: [1, 2, 3, 4, 5]
+
+# Lists can contain any data type
+mixed_list:
+  - 42              # number
+  - "hello"         # string
+  - true            # boolean
+  - null            # null
+  - 3.14            # float
+
+# Nested lists
+matrix:
+  - [1, 2, 3]
+  - [4, 5, 6]
+  - [7, 8, 9]
+
+# Practice: Create your own lists
+# hobbies:
+#   - 
+#   - 
+#   - 
+
+# favorite_numbers: []
+
+---
+# ==================================
+# LESSON 8: OBJECTS/DICTIONARIES
+# ==================================
+
+# Objects are key-value pairs grouped together
+person:
+  first_name: Alice
+  last_name: Johnson
+  age: 28
+  email: alice@example.com
+
+# Nested objects (objects within objects)
+user:
+  profile:
+    username: johndoe
+    display_name: John Doe
+  settings:
+    theme: dark
+    language: en
+    notifications: true
+
+# Inline/Flow style for simple objects
+coordinates: {latitude: 40.7128, longitude: -74.0060}
+rgb: {red: 255, green: 100, blue: 50}
+
+# Practice: Create a person object with name, age, and address
+# student:
+#   name: 
+#   age: 
+#   grade: 
+
+---
+# ================================
+# LESSON 9: LIST OF DICTIONARIES
+# ================================
+
+# Very common pattern in real-world YAML
+# Each list item is a dictionary/object
+
+products:
+  - name: Laptop
+    brand: Dell
+    price: 50000
+    in_stock: true
+  
+  - name: Mouse
+    brand: Logitech
+    price: 1500
+    in_stock: true
+  
+  - name: Keyboard
+    brand: Mechanical
+    price: 3000
+    in_stock: false
+
+# Another example: Employee records
+employees:
+  - id: 1001
+    name: Alice Cooper
+    department: Engineering
+    salary: 75000
+    skills:
+      - Python
+      - Docker
+      - Kubernetes
+  
+  - id: 1002
+    name: Bob Smith
+    department: Sales
+    salary: 60000
+    skills:
+      - Communication
+      - CRM
+      - Negotiation
+
+# Practice: Create a list of books with title, author, and year
+# books:
+#   - title: 
+#     author: 
+#     year: 
+#   
+#   - title: 
+#     author: 
+#     year: 
+
+---
+# ====================================
+# LESSON 10: ANCHORS AND ALIASES
+# ====================================
+
+# Anchors (&) let you define reusable content
+# Aliases (*) let you reference that content
+# This helps avoid repetition (DRY principle)
+
+# Define an anchor with &
+default_database_config: &db_defaults
+  host: localhost
+  port: 5432
+  timeout: 30
+  pool_size: 10
+
+# Reuse with * and merge with <<
+development_database:
+  <<: *db_defaults          # Merge all defaults
+  database: dev_db
+  debug: true
+
+production_database:
+  <<: *db_defaults          # Merge all defaults
+  database: prod_db
+  host: db.example.com      # Override the host
+  ssl_enabled: true
+
+# Another example: Server configurations
+server_defaults: &server_base
+  timeout: 60
+  max_connections: 100
+  keep_alive: true
+
+web_server:
+  <<: *server_base
+  type: nginx
+  port: 80
+
+api_server:
+  <<: *server_base
+  type: node
+  port: 3000
+
+# Practice: Create default settings and reuse them
+# default_settings: &defaults
+#   theme: 
+#   language: 
+#   timezone: 
+
+# user1_settings:
+#   <<: *defaults
+#   username: 
+
+---
+# ================================
+# LESSON 11: EXPLICIT TYPE TAGS
+# ================================
+
+# Sometimes you need to force a specific data type
+# Use !! followed by the type name
+
+# Force string type (useful for zip codes, phone numbers)
+zip_code: !!str 12345
+phone: !!str 9876543210
+leading_zeros: !!str 00123
+
+# Force integer type
+version_code: !!int "456"
+
+# Force float type
+pi_value: !!float 3.14159
+ratio: !!float 1.0
+
+# Force boolean type
+is_enabled: !!bool true
+is_active: !!bool true
+
+# Set type (unique values only)
+unique_tags: !!set
+  ? python
+  ? javascript
+  ? docker
+  ? kubernetes
+
+# Ordered map (maintains insertion order)
+ordered_config: !!omap
+  - first: value1
+  - second: value2
+  - third: value3
+
+# Practice: Try using type tags
+# student_id: !!str 
+# average_score: !!float 
+
+---
+# ===============================
+# LESSON 12: REAL-WORLD EXAMPLE
+# Docker Compose Style
+# ===============================
+
+# This is similar to what you'd see in a docker-compose.yml file
+version: '3.8'
+
+services:
+  # Web server service
+  nginx:
+    image: nginx:latest
+    container_name: my_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./html:/usr/share/nginx/html
+      - ./config:/etc/nginx/conf.d
+    environment:
+      - NGINX_HOST=example.com
+      - NGINX_PORT=80
+    restart: unless-stopped
+    depends_on:
+      - api
+  
+  # API service
+  api:
+    build: ./api
+    image: myapp/api:1.0
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://user:pass@database:5432/mydb
+      NODE_ENV: production
+      API_KEY: ${API_KEY}
+    volumes:
+      - ./api:/app
+      - /app/node_modules
+    command: npm start
+    restart: always
+  
+  # Database service
+  database:
+    image: postgres:14
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret123
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  db_data:
+
+networks:
+  default:
+    driver: bridge
+
+---
+# ===============================
+# LESSON 13: REAL-WORLD EXAMPLE
+# Application Configuration
+# ===============================
+
+# This is how a typical application config might look
+app_name: MyAwesomeApp
+version: 2.1.0
+environment: production
+
+# Server configuration
+server:
+  host: 0.0.0.0
+  port: 8080
+  workers: 4
+  timeout: 60
+  ssl:
+    enabled: true
+    cert_path: /etc/ssl/certs/app.crt
+    key_path: /etc/ssl/private/app.key
+
+# Database configuration
+database:
+  primary:
+    host: db-master.example.com
+    port: 5432
+    name: app_database
+    username: db_user
+    password: ${DB_PASSWORD}  # Environment variable
+    pool_size: 20
+    ssl_mode: require
+  
+  replica:
+    host: db-replica.example.com
+    port: 5432
+    name: app_database
+    username: db_user
+    password: ${DB_PASSWORD}
+    pool_size: 10
+    ssl_mode: require
+
+# Cache configuration
+cache:
+  provider: redis
+  host: redis.example.com
+  port: 6379
+  ttl: 3600
+  max_memory: 256mb
+
+# Logging configuration
+logging:
+  level: info
+  format: json
+  outputs:
+    - type: file
+      path: /var/log/app/app.log
+      max_size: 100MB
+      max_files: 10
+    - type: stdout
+      color: true
+
+# Feature flags
+features:
+  user_registration: true
+  email_verification: true
+  two_factor_auth: true
+  beta_features: false
+  analytics: true
+
+# External services
+services:
+  email:
+    provider: sendgrid
+    api_key: ${SENDGRID_API_KEY}
+    from_address: noreply@example.com
+  
+  payment:
+    provider: stripe
+    api_key: ${STRIPE_API_KEY}
+    webhook_secret: ${STRIPE_WEBHOOK_SECRET}
+    currency: USD
+
+---
+# ===============================
+# LESSON 14: PRACTICE EXERCISES
+# ===============================
+
+# Exercise 1: Create a personal profile
+# Include: name, age, email, address (multi-line), hobbies (list)
+# YOUR CODE HERE:
+
+
+# Exercise 2: Create a list of 3 courses with name, instructor, duration, and topics
+# YOUR CODE HERE:
+
+
+# Exercise 3: Create a configuration with defaults using anchors
+# Create defaults for API settings, then create dev and prod configurations
+# YOUR CODE HERE:
+
+
+# Exercise 4: Create a movie database entry
+# Include: title, year, director, cast (list), ratings, genres (list)
+# YOUR CODE HERE:
+
+
+---
+# ===============================
+# LESSON 15: COMMON PATTERNS
+# ===============================
+
+# Pattern 1: Configuration with environments
+environments:
+  development: &dev_env
+    debug: true
+    log_level: verbose
+    database: dev_db
+    
+  staging:
+    <<: *dev_env
+    database: staging_db
+    
+  production:
+    debug: false
+    log_level: error
+    database: prod_db
+    monitoring: enabled
+
+# Pattern 2: User permissions
+users:
+  admin:
+    permissions: &admin_perms
+      - read
+      - write
+      - delete
+      - manage_users
+    role: administrator
+  
+  moderator:
+    permissions:
+      - read
+      - write
+      - moderate
+    role: moderator
+  
+  viewer:
+    permissions:
+      - read
+    role: viewer
+
+# Pattern 3: Scheduled tasks
+scheduled_jobs:
+  - name: backup_database
+    schedule: "0 2 * * *"  # Every day at 2 AM
+    enabled: true
+    retry: 3
+  
+  - name: send_reports
+    schedule: "0 9 * * 1"  # Every Monday at 9 AM
+    enabled: true
+    retry: 1
+  
+  - name: cleanup_logs
+    schedule: "0 0 * * 0"  # Every Sunday at midnight
+    enabled: false
+    retry: 0
+
+---
+# ===================================
+# CONGRATULATIONS! 🎉
+# ===================================
+# You've completed the YAML learning file!
+#
+# Key Takeaways:
+# ✅ YAML uses indentation (spaces, not tabs)
+# ✅ Key-value pairs are the foundation
+# ✅ Use | for literal blocks, > for folded blocks
+# ✅ Lists use - (dash) notation
+# ✅ Objects are nested key-value pairs
+# ✅ Use anchors (&) and aliases (*) to avoid repetition
+# ✅ Type tags (!!) force specific data types
+#
+# Next Steps:
+# 1. Practice by creating your own YAML files
+# 2. Try validating at yamllint.com
+# 3. Explore real projects (Docker, Kubernetes, GitHub Actions)
+# 4. Read the README.md for more detailed information
+# 5. Check out example.yaml for more complex examples
+#
+# Happy YAMLing! 🚀
